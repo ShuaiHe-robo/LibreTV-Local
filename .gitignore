@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+dist-desktop/
 .env
 .env*.local
 *.tsbuildinfo

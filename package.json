@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",
+    "desktop:build": "node desktop/build.cjs",
     "start": "next start -p 8080",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
@@ -32,6 +33,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
+    "electron": "44.9.3",
     "eslint": "^9.39.4",
     "eslint-config-next": "^15.5.25",
     "postcss": "^8.4.49",
