@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Artplayer from 'artplayer';
+import { attachSuperResolution } from '@/lib/super-resolution';
 import Hls, { type HlsConfig } from 'hls.js';
 import { Spinner } from './states';
 import { prefersTouchPointer } from '@/lib/touch-pointer';
@@ -343,6 +344,7 @@ export function LivePlayer({ url, title, onPrevChannel, onNextChannel, volumeBoo
       },
     });
     artRef.current = art;
+    const stopSuperResolution = attachSuperResolution(art, showHint);
     art.on('video:loadedmetadata', () => {
       try {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -385,6 +387,7 @@ export function LivePlayer({ url, title, onPrevChannel, onNextChannel, volumeBoo
       if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
       cleanupEngines();
       volumeBoostRef.current?.dispose();
+      stopSuperResolution();
       volumeBoostRef.current = null;
       art.destroy();
       artRef.current = null;

@@ -185,6 +185,22 @@ body {
   }
 }
 
+.art-video-player .art-controls .art-control-super-resolution {
+  width: auto;
+}
+
+.art-control-super-resolution select {
+  color-scheme: dark;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.art-control-super-resolution option {
+  background: #202124;
+}
+
 /*
  * 播放器控制条在窄屏没有多余横向空间：
  * 上/下集控件会把右侧的「网页全屏」「全屏」挤出可视区（手机上表现为图标显示不全）。

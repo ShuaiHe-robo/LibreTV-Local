@@ -36,6 +36,7 @@ export interface AppSettings {
    * 因此只作为用户显式开启的兜底，不作为出厂默认。
    */
   volumeBoost: boolean;
+  superResolution: 'off' | 'efficiency' | 'quality';
   /**
    * 底部细进度条：默认开启（保持既有观感，不替用户改行为）。
    * 开启时控制栏收起后画面底边常驻一条 3px 进度线；关闭后收起即完全隐藏。
@@ -358,6 +359,7 @@ export const useAppStore = create<AppState>()(
       autoplayNext: true,
       // 音量放大默认关闭：开启后对所有音量档位整体抬高约 1.8 倍，交给用户显式选择
       volumeBoost: false,
+      superResolution: 'off',
       // 细进度条默认开启：这是多年既有行为，新增的只是「可以关掉」的入口
       miniProgressBar: true,
       skipMarks: {},
@@ -963,6 +965,7 @@ export const useAppStore = create<AppState>()(
         doubanCategories: s.doubanCategories,
         autoplayNext: s.autoplayNext,
         volumeBoost: s.volumeBoost,
+        superResolution: s.superResolution,
         miniProgressBar: s.miniProgressBar,
         skipMarks: s.skipMarks,
         autoSkipSegments: s.autoSkipSegments,
